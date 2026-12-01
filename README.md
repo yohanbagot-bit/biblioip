@@ -18,6 +18,13 @@ Vous changez souvent de configuration IP, par exemple pour passer d'un réseau c
 - [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0). S'il manque, Windows propose de le télécharger au premier lancement.
 - Droits administrateur, nécessaires pour modifier la configuration réseau. Windows les demande à l'ouverture.
 
+### Vous utilisez la version 1.3.6 ou plus ancienne ?
+
+Depuis la version 1.3.7, les profils ne sont plus enregistrés à côté de l'exe mais dans `%AppData%\BiblioIP\`. Pour les conserver, deux possibilités :
+
+- **Le plus simple :** placez le nouvel exe **dans le même dossier que votre fichier `profils.json`** (en remplaçant l'ancien exe), puis lancez-le. Le fichier est déplacé automatiquement, il n'y a rien d'autre à faire.
+- **Ailleurs :** si vous placez le nouvel exe dans un autre dossier, la liste sera vide au premier lancement. Cliquez sur **Importer**, sélectionnez votre ancien `profils.json`, puis **>>** et **Importer**. Vous pourrez ensuite supprimer l'ancien fichier.
+
 ### Mises à jour
 
 BiblioIP se met à jour tout seul :
@@ -26,7 +33,7 @@ BiblioIP se met à jour tout seul :
 - Si une version plus récente existe, un **bandeau** apparaît en haut de la fenêtre. Cliquez sur **Mettre à jour** : BiblioIP télécharge la nouvelle version, contrôle son intégrité, se ferme, se remplace puis redémarre. Vos profils ne sont pas modifiés.
 - Vous pouvez aussi lancer la vérification vous-même : **?** → **Rechercher les mises à jour**.
 
-> **Vérifier un téléchargement manuel :** chaque version est accompagnée de `BiblioIP.exe.sha256`, l'empreinte du fichier. Dans PowerShell, `Get-FileHash .\BiblioIP.exe -Algorithm SHA256` doit donner la même valeur.
+> **À propos du fichier `BiblioIP.exe.sha256` :** inutile de le télécharger. Il sert à BiblioIP pour contrôler ses mises à jour. Si vous souhaitez vérifier vous-même un exe téléchargé, la commande PowerShell `Get-FileHash .\BiblioIP.exe -Algorithm SHA256` doit donner la même valeur que ce fichier.
 
 ## Fonctionnalités
 
@@ -57,7 +64,7 @@ BiblioIP se met à jour tout seul :
 
 ## Où sont mes profils ?
 
-Les profils sont enregistrés dans `%AppData%\BiblioIP\profils.json`. Un ancien fichier `profils.json` placé à côté de BiblioIP (versions 1.3.6 et antérieures) est déplacé automatiquement au premier lancement. Pour sauvegarder ou transmettre vos profils, utilisez simplement **Exporter**.
+Les profils sont enregistrés dans `%AppData%\BiblioIP\profils.json`. Pour les sauvegarder ou les transmettre, utilisez **Exporter**.
 
 ## Licence
 
