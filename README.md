@@ -1,28 +1,67 @@
-BiblioIP
+# BiblioIP
 
-Gestionnaire de profils réseau pour Windows : enregistrez vos configurations IP (IP fixe, DHCP, double IP, passerelle, DNS) et appliquez-les en un clic.
+## Présentation
 
-Téléchargement
+**BiblioIP** est un gestionnaire de profils réseau pour Windows.
 
-Rendez-vous dans la section Releases et téléchargez BiblioIP.exe de la dernière version.
+Vous changez souvent de configuration IP, par exemple pour passer d'un réseau client à un équipement en IP fixe, puis revenir au DHCP ? BiblioIP enregistre chaque configuration sous forme de **profil** et l'applique **en un clic**, sans passer par les paramètres réseau de Windows. Il vérifie ensuite que la configuration a bien été prise en compte.
 
-À partir de la version 1.3.7, BiblioIP vérifie lui-même une fois par jour si une nouvelle version est disponible et peut se mettre à jour en un clic.
+## Téléchargement
 
-Prérequis
-Windows 10 ou 11 (64 bits)
-.NET Desktop Runtime 10
-Droits administrateur (nécessaires pour modifier la configuration réseau)
-Vérifier le fichier téléchargé
+### Installer BiblioIP
 
-Chaque version est accompagnée de BiblioIP.exe.sha256, l'empreinte du fichier. Pour la vérifier dans PowerShell :
+1. Ouvrez la section **[Releases](https://github.com/yohanbagot-bit/biblioip/releases)** et téléchargez `BiblioIP.exe` dans la dernière version.
+2. Placez-le dans le dossier de votre choix, puis lancez-le. Aucune installation n'est nécessaire.
 
-powershell
-Get-FileHash .\BiblioIP.exe -Algorithm SHA256
+**Prérequis :**
+- Windows 10 ou 11 (64 bits)
+- [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0). S'il manque, Windows propose de le télécharger au premier lancement.
+- Droits administrateur, nécessaires pour modifier la configuration réseau. Windows les demande à l'ouverture.
 
-Le résultat doit être identique au contenu de BiblioIP.exe.sha256.
+### Mises à jour
 
-Où sont mes profils ?
+BiblioIP se met à jour tout seul :
 
-Depuis la version 1.3.7, les profils sont enregistrés dans %AppData%\BiblioIP\profils.json. Un ancien fichier profils.json placé à côté de BiblioIP est déplacé automatiquement au premier lancement.
+- **Une fois par jour**, il vérifie en arrière-plan si une nouvelle version est disponible. Sans connexion internet, il ne vous dérange pas.
+- Si une version plus récente existe, un **bandeau** apparaît en haut de la fenêtre. Cliquez sur **Mettre à jour** : BiblioIP télécharge la nouvelle version, contrôle son intégrité, se ferme, se remplace puis redémarre. Vos profils ne sont pas modifiés.
+- Vous pouvez aussi lancer la vérification vous-même : **?** → **Rechercher les mises à jour**.
 
-© 2026 Yohan.B – Tous droits réservés. L'utilisation de BiblioIP est libre. Toute redistribution, modification ou vente nécessite l'accord écrit de l'auteur.
+> **Vérifier un téléchargement manuel :** chaque version est accompagnée de `BiblioIP.exe.sha256`, l'empreinte du fichier. Dans PowerShell, `Get-FileHash .\BiblioIP.exe -Algorithm SHA256` doit donner la même valeur.
+
+## Fonctionnalités
+
+### 📋 Profils réseau
+- IP fixe ou **DHCP**, masque, passerelle et serveurs DNS
+- **IP secondaire** : deux adresses sur la même carte réseau
+- **Interface Auto** : le profil s'applique à la carte réseau active, détectée automatiquement
+- **Remarque** facultative, visible au survol du bouton (i)
+- Application en un clic (▶), avec vérification : adresse réellement attribuée et adresse **en doublon** sur le réseau
+
+### 🗂️ Organisation
+- **Recherche** instantanée par nom
+- **Tri** par colonne (clic sur l'en-tête)
+- Un **clic** sur un profil l'ouvre en modification, et **Annuler** (ou Échap) ferme sans enregistrer
+- **Sélection multiple** (Ctrl+clic, Maj+clic) et suppression groupée (corbeille ou touche Suppr)
+- Proposition d'enregistrer une modification en cours avant de passer à autre chose
+
+### 🔄 Partage
+- **Exporter** tous ses profils dans un fichier
+- **Importer** les profils d'un collègue : choix des profils un par un ou tous d'un coup, et choix de l'interface à utiliser
+
+### 🩺 Diagnostic réseau
+- Fenêtre **en direct** (l'équivalent lisible de `ipconfig /all`), mise à jour toutes les 5 secondes et après l'application d'un profil
+- Par carte réseau : adresses IPv4 et IPv6, masque, passerelle, DHCP et durée du bail, DNS, adresse MAC, vitesse
+- **État des adresses IPv4 en couleur** : 🟢 préféré · 🟠 déconseillé · 🔴 doublon
+- Cartes inactives et composants internes de Windows rangés dans des volets repliables
+- **Copie en un clic** de toute la configuration, pratique pour demander de l'aide
+
+## Où sont mes profils ?
+
+Les profils sont enregistrés dans `%AppData%\BiblioIP\profils.json`. Un ancien fichier `profils.json` placé à côté de BiblioIP (versions 1.3.6 et antérieures) est déplacé automatiquement au premier lancement. Pour sauvegarder ou transmettre vos profils, utilisez simplement **Exporter**.
+
+## Licence
+
+Logiciel gratuit. Utilisation personnelle et professionnelle autorisée.
+Redistribution, modification et vente interdites sans l'accord écrit de l'auteur.
+
+© 2026 Yohan.B – Tous droits réservés. Développé avec l'assistance de l'IA.
